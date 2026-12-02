@@ -7,11 +7,16 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.support.ui.WebDriverWait;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.context.ActiveProfiles;
 
 import java.time.Duration;
 import java.util.Map;
 
+@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.DEFINED_PORT)
+@ActiveProfiles("test")
 public abstract class BaseTest {
+
     protected WebDriver driver;
 
     @BeforeEach
@@ -22,6 +27,7 @@ public abstract class BaseTest {
                 "profile.password_manager_leak_detection", false
         ));
         driver = new ChromeDriver(options);
+        driver.manage().window().maximize();
     }
 
     @AfterEach
