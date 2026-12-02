@@ -4,12 +4,21 @@ import fr.kevin.moment_jeux.correction.pages.LoginPage;
 import fr.kevin.moment_jeux.correction.pages.RegisterPage;
 import fr.kevin.moment_jeux.correction.tests.BaseTest;
 import fr.kevin.moment_jeux.repository.UserRepository;
+import io.qameta.allure.Description;
+import io.qameta.allure.Feature;
+import io.qameta.allure.Severity;
+import io.qameta.allure.SeverityLevel;
+import io.qameta.allure.Story;
+import io.qameta.allure.junit5.AllureJunit5;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+@Feature("Inscription")
+@ExtendWith(AllureJunit5.class)
 public class RegisterTest extends BaseTest {
 
     private static final String NICKNAME = "gamer123";
@@ -29,6 +38,9 @@ public class RegisterTest extends BaseTest {
     }
 
     @Test // 3.7
+    @Story("Créer un compte joueur et s'y connecter")
+    @Description("Crée un compte joueur et vérifie que le nouvel utilisateur peut se connecter")
+    @Severity(SeverityLevel.CRITICAL)
     public void testRegisterNewGamer() {
         LoginPage lp = new RegisterPage(driver)
                 .open()
